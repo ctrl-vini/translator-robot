@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Tradutor IA - Alexandre Nery</title>
+    <style>
+        body { font-family: 'Consolas', monospace; background: #020617; color: #94a3b8; padding: 30px; margin: 0; }
+        .container { max-width: 850px; margin: auto; }
+        h1 { color: #38bdf8; border-bottom: 2px solid #1e293b; padding-bottom: 10px; display: flex; justify-content: space-between; }
+        #log-container { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 20px; height: 500px; overflow-y: auto; }
+        .log-entry {
+            background: #1e293b; margin-bottom: 12px; padding: 15px; border-radius: 8px;
+            display: flex; justify-content: space-between; align-items: center;
+            border-left: 4px solid #38bdf8; animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+        .text-pt { color: #f8fafc; display: block; font-size: 0.9rem; margin-bottom: 5px; }
+        .text-en { color: #38bdf8; font-weight: bold; font-size: 1.2rem; }
+        .btn-play { 
+            background: #38bdf8; border: none; color: #020617; padding: 10px 20px; 
+            border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.2s;
+        }
+        .btn-play:hover { background: #7dd3fc; transform: scale(1.05); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Painel de Monitoramento <span>Llama 3</span></h1>
+        <div id="log-container">
+            </div>
+    </div>
+
+    <script>
+        // TODO: implementar WebSocket e componentizar funções para helpers
+        async function atualizarLogs() {
+            try {
+                const response = await fetch('/historico');
+                const logs = await response.json();
+                const container = document.getElementById('log-container');
+                
+                // Inverte a lista para mostrar a mais recente no topo
+                container.innerHTML = ''; 
+                logs.reverse().forEach(log => {
+                    const div = document.createElement('div');
+                    div.className = 'log-entry';
+                    div.innerHTML = `
+                        <div>
+                            <small style="color: #64748b;">${log.hora}</small><br>
+                            <span class="text-pt">Português: ${log.texto_pt}</span>
+                            <span class="text-en">English: ${log.texto_en}</span>
+                        </div>
+                        <button class="btn-play" onclick="tocarAudio()">▶ OUVIR</button>
+                    `;
+                    container.appendChild(div);
+                });
+            } catch (err) { console.error("Erro ao carregar logs"); }
+        }
+
+        function tocarAudio() {
+            // O timestamp (?t=) evita que o navegador toque o áudio da frase anterior
+            const audio = new Audio('/static/traducao.mp3?t=' + new Date().getTime());
+            audio.play();
+        }
+
+        // Atualiza a cada 2 segundos
+        setInterval(atualizarLogs, 2000);
+        atualizarLogs();
+    </script>
+</body>
+</html>
