@@ -32,7 +32,6 @@ class GerenciadorWS:
             self.clientes.remove(ws)
 
     async def broadcast(self, dados: dict):
-        """Envia para todos os clientes conectados."""
         desconectados = []
         for cliente in self.clientes:
             try:
