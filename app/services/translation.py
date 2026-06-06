@@ -26,7 +26,7 @@ async def translate_and_notify(pt_text: str, origin: str) -> dict:
         audio_url = generate_audio(pt_text)
 
         new_item = {
-            "hora": datetime.now().strftime("%H:%M:%S"),
+            "time": datetime.now().strftime("%H:%M:%S"),
             "pt_text": pt_text,
             "en_text": pt_text,
             "audio_url": audio_url,
@@ -40,5 +40,5 @@ async def translate_and_notify(pt_text: str, origin: str) -> dict:
         return {"pt_text": pt_text, "audio_url": audio_url}
 
     except Exception as e:
-        print(f"[ERRO] Falha na IA: {e}")
-        return {"erro": str(e), "pt_text": "Erro na traducao!"}
+        print(f"[ERROR] Failure in translation by Ollama: {e}")
+        return {"error": str(e), "pt_text": "Error in translation!"}

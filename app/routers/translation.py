@@ -33,8 +33,8 @@ async def translate_audio(request: Request):
         return await translate_and_notify(pt_text, "Voz")
 
     except sr.UnknownValueError:
-        print("[ERRO] Áudio inaudível ou fala não reconhecida.")
+        print("[ERROR] Audio was not understood.")
         return {"en_text": "Nao entendi."}
     except Exception as e:
-        print(f"[ERRO] Falha no processamento de áudio: {e}")
-        return {"en_text": "Erro no servidor de voz"}
+        print(f"[ERROR] Failure in audio processing: {e}")
+        return {"en_text": "Error in voice server"}

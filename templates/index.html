@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/static/images/voice-bot.svg">
+    <title>Tradubô</title>
+
+    <link rel="stylesheet" href="/static/css/base.css">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Painel de Monitoramento <span>Llama 3</span></h1>
+
+        <span id="status-ws" class="ws-waiting">⏳ Conectando ao servidor...</span>
+
+        <div id="log-container"></div>
+
+        <p class="rodape">Servidor em http://{{IP_DINAMICO}}:8000</p>
+    </div>
+
+    <script type="module" src="/static/js/dashboard.js"></script>
+</body>
+
+</html>

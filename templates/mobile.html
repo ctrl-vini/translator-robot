@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor Tradubô</title>
+
+    <link rel="stylesheet" href="/static/css/base.css">
+    <link rel="stylesheet" href="/static/css/monitor.css">
+</head>
+
+<body>
+    <h2>Recepção da ESP32</h2>
+
+    <span id="status-ws" class="ws-waiting">⏳ Conectando ao servidor...</span>
+
+    <div id="log-container">
+        <p class="placeholder">Aguardando dados do hardware...</p>
+    </div>
+
+    <script type="module" src="/static/js/monitor.js"></script>
+</body>
+
+</html>

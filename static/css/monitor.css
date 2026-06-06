@@ -1,0 +1,41 @@
+/* monitor.css — estilos exclusivos do monitor mobile (mobile.html) */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg-painel);
+    color: var(--texto);
+    padding: 20px;
+    margin: 0;
+}
+
+h2 {
+    color: var(--azul);
+    text-align: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--bg-card);
+    padding-bottom: 15px;
+}
+
+#log-container { display: flex; flex-direction: column; gap: 15px; padding-bottom: 30px; }
+
+.log-card {
+    background: var(--bg-card); padding: 20px; border-radius: 15px;
+    border-left: 5px solid var(--azul); box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    animation: fadeIn 0.4s ease;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.time    { font-size: 0.85rem; color: var(--cinza); margin-bottom: 8px; display: block; font-weight: bold; }
+.text-pt { color: var(--texto-claro); font-size: 1.05rem; display: block; margin-bottom: 5px; }
+.text-en { color: var(--azul); font-size: 1.25rem; font-weight: bold; display: block; margin-bottom: 20px; }
+
+.btn-play {
+    background: var(--verde); color: white; border: none; padding: 12px; width: 100%;
+    border-radius: 10px; font-size: 1.1rem; font-weight: bold; cursor: pointer;
+    display: flex; justify-content: center; align-items: center; gap: 8px;
+}
+.btn-play:active { background: var(--verde-escuro); transform: scale(0.98); }
+
+.placeholder { text-align: center; color: var(--cinza); margin-top: 50px; }

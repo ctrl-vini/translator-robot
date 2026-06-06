@@ -13,7 +13,7 @@ def _load_html(file_name: str) -> str:
     """Load an HTML file from the templates directory and return its content as a string."""
     path = os.path.join(config.TEMPLATES_DIR, file_name)
     if not os.path.exists(path):
-        return f"Erro: Arquivo {file_name} não encontrado."
+        return f"Error: File {file_name} not found."
     with open(path, "r", encoding="utf-8") as f:
         content = f.read()
     return content.replace("{{IP_DINAMICO}}", get_local_ip())
@@ -21,9 +21,9 @@ def _load_html(file_name: str) -> str:
 
 @router.get("/", response_class=HTMLResponse)
 async def home():
-    return _load_html("static/index.html")
+    return _load_html("templates/index.html")
 
 
 @router.get("/mobile", response_class=HTMLResponse)
 async def mobile():
-    return _load_html("static/mobile.html")
+    return _load_html("templates/mobile.html")
