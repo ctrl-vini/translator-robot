@@ -1,5 +1,6 @@
 # Environment variables
 env/
+*.env
 
 # Python bytecode
 __pycache__/
@@ -13,4 +14,7 @@ dist/
 *.egg-info/
 
 # Generated files
-static/
+static/audios/
+*.log
+*.sqlite3
+*.db
